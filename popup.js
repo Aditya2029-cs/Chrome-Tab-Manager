@@ -12,20 +12,20 @@ async function loadTabs() {
 
     result.innerHTML = ""; //Clears out whatever was previously inside the result element 
     
-    const filteredTab=filter(tabs);
-
-    render(filteredTab);
+    let filteredTab=filterTabs(tabs);
+    filteredTab=sortTabs(filteredTab);
+    renderTabs(filteredTab);
 }
 
-function filter(tabs){
+function filterTabs(tabs){
      
     const searchText = search.value.toLowerCase();
+    search.addEventListener("input", loadTabs);  // reloads tab everytime i type
     //for all filtered tab
-    const filteredTabs=tabs.filter( tab => tab.title.toLowerCase().includes(searchText) );
-    return filteredTabs;
+    return tabs.filter( tab => tab.title.toLowerCase().includes(searchText) );
 }
 
-function render(tabs){
+function renderTabs(tabs){
 
     for (const tab of tabs) {
     createTabElement(tab);
@@ -36,6 +36,10 @@ function render(tabs){
 function createTabElement(tab){
     
     const li = document.createElement("li");
+    const buttonContainer = document.createElement("div");
+    buttonContainer.className = "tab-buttons";
+
+    //title of the website
     const title = document.createElement("span");
     title.textContent = tab.title;
     title.style.cursor = "pointer";
@@ -45,6 +49,7 @@ function createTabElement(tab){
         });
     });
 
+    // close button
     const closeBtn = document.createElement("button");
     closeBtn.textContent = "X";
     closeBtn.addEventListener("click", async () => {
@@ -52,8 +57,31 @@ function createTabElement(tab){
        loadTabs(); 
     });
      
+    // pin button
+    const pinBtn = document.createElement("button");
+    pinBtn.textContent = tab.pinned ?  "Unpin" : "Pin";
+    pinBtn.addEventListener("click", async () => {
+        await chrome.tabs.update(tab.id, {
+            pinned: !tab.pinned
+        });
+        loadTabs();
+    });
+
+    // favicon image
+    const icon = document.createElement("img");
+    icon.src = tab.favIconUrl;
+    icon.width = 16;
+    icon.height = 16;  
+
+    // All the append functions
+    li.appendChild(icon);
     li.appendChild(title);
-    li.appendChild(closeBtn);
-   
+    buttonContainer.appendChild(pinBtn);
+    buttonContainer.appendChild(closeBtn);
+    li.appendChild(buttonContainer);
     result.appendChild(li);
+
+}
+function sortTabs(tabs) {
+    return tabs.sort((a, b) => a.title.localeCompare(b.title));
 }

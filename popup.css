@@ -12,11 +12,14 @@ ul{
     background-color: beige;
     color: rgb(59, 59, 3);
 }
-li{
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    margin:8px 0;
+
+.tab-buttons {
+    display: flex;
+    gap: 8px;
+}
+div {
+    display: flex;
+    gap: 8px;
 }
 
 button{
