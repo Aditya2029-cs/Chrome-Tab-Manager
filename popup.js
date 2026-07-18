@@ -1,6 +1,8 @@
 const button = document.getElementById("getTab");
 const result = document.getElementById("result");
 const search = document.getElementById("search");
+const saveWorkspace = document.getElementById("saveWorkspace");
+let selectedTabs = [];
 
 button.addEventListener("click", loadTabs);
 
@@ -48,7 +50,7 @@ function createTabElement(tab){
             active: true
         });
     });
-
+                        
     // close button
     const closeBtn = document.createElement("button");
     closeBtn.textContent = "X";
@@ -73,9 +75,28 @@ function createTabElement(tab){
     icon.width = 16;
     icon.height = 16;  
 
+    //checkbox
+    const checkbox = document.createElement("input");
+    checkbox.type = "checkbox";
+    checkbox.addEventListener("change", (e) => {
+        if (e.target.checked) {
+            selectedTabs.push(tab);
+        } else {
+            selectedTabs = selectedTabs.filter(t => t.id !== tab.id);
+        }
+    });
+    saveWorkspace.addEventListener("click", async () => {
+    await chrome.storage.local.set({
+        workspace: selectedTabs
+    });
+    
+
+    console.log("Workspace saved!");
+    });
     // All the append functions
     li.appendChild(icon);
     li.appendChild(title);
+    li.appendChild(checkbox);
     buttonContainer.appendChild(pinBtn);
     buttonContainer.appendChild(closeBtn);
     li.appendChild(buttonContainer);

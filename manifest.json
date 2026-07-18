@@ -3,7 +3,7 @@
   "name": "Chrome Tab Manager",
   "version": "1.0",
   "description": "Manage Chrome tabs easily.",
-  "permissions": ["tabs"],
+  "permissions": ["tabs", "storage"],
   "action": {
     "default_popup": "popup.html"
   }
