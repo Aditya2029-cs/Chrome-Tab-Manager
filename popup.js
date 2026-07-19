@@ -1,7 +1,6 @@
 const button = document.getElementById("getTab");
 const result = document.getElementById("result");
 const search = document.getElementById("search");
-const saveWorkspace = document.getElementById("saveWorkspace");
 let selectedTabs = [];
 
 button.addEventListener("click", loadTabs);
@@ -82,17 +81,10 @@ function createTabElement(tab){
         if (e.target.checked) {
             selectedTabs.push(tab);
         } else {
-            selectedTabs = selectedTabs.filter(t => t.id !== tab.id);
+            selectedTabs = selectedTabs.filter(t => t.id !== tab.id);                 // doubt !!!!
         }
     });
-    saveWorkspace.addEventListener("click", async () => {
-    await chrome.storage.local.set({
-        workspace: selectedTabs
-    });
-    
 
-    console.log("Workspace saved!");
-    });
     // All the append functions
     li.appendChild(icon);
     li.appendChild(title);
@@ -106,3 +98,23 @@ function createTabElement(tab){
 function sortTabs(tabs) {
     return tabs.sort((a, b) => a.title.localeCompare(b.title));
 }
+
+    //saving workspace to local storage
+    const workspaceName = document.getElementById("workspaceName");    //getting the prev data so it won't vanish
+    const saveWorkspace = document.getElementById("saveWorkspace");
+
+    saveWorkspace.addEventListener("click", async () => {
+    const name = workspaceName.value.trim();                           // Get the name typed by the user
+    if (name === "") {
+        alert("Please enter a workspace name.");
+        return;
+    }
+    const data = await chrome.storage.local.get("workspaces");          // Read existing workspaces from Chrome Storage
+    console.log(data.workspaces); 
+    const workspaces = data.workspaces || {};                          // if empty then stars with empty object
+    workspaces[name] = selectedTabs;      //replaces the data
+    await chrome.storage.local.set({
+        workspaces: workspaces
+    });
+    alert("Workspace saved!");
+    });  
