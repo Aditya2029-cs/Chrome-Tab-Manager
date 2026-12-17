@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Chrome Tab Manager</title>
+    <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+
+    <h2>Chrome Tab Manager</h2>
+    <br>
+  <!-- everything the workspace dropdown should overlap goes in here -->
+<div class="main-content" id="mainContent">
+    <div class="header">
+      <button id="getTab">Refresh</button>
+      <input type="text" id="search" placeholder="Search tabs..." />
+    </div>
+ 
+    <ul id="result"></ul>
+ </div>
+
+   <div class="workspace-save">
+    <input type="text" id="workspaceName" placeholder="Workspace name" />
+    <button id="saveWorkspace">Save as New Workspace</button>
+   </div>
+ 
+  <div class="workspace-controls">
+    <button id="saveWorkspaceBtn">Workspaces</button>
+  </div>
+ 
+  <!-- lives outside main-content so it can float on top of it -->
+  <div id="workspaceMenu" class="workspace-menu hidden"></div>
+ 
+    <script src="popup.js"></script>
+
+</body>
+</html>
